@@ -1,0 +1,11 @@
+# Configuration locale de PyCharm
+/.idea/
+
+# Environnements virtuels Python
+/.venv/
+/venv/
+
+# Caches Python et pytest
+__pycache__/
+*.pyc
+.pytest_cache/
