@@ -1,0 +1,30 @@
+@startuml
+skinparam classAttributeIconSize 0
+
+class Main {
+}
+
+class Entreprise {
+  +assign_vehicle_to_driver(self, chassis_number: str, driver_email_address: str) -> None
+  -_get_driver_by_email_address(self, driver_email_address: str) -> Driver {raise DriverNotFoundException}
+  -_get_vehicle_by_chassis_number(self, chassis_number: str) -> Vehicle {raise VehicleNotFoundException}
+}
+
+class Person {
+  +email_address: str {id}
+}
+
+class Driver {
+  +take_vehicle(self, vehicle: Vehicle) -> None {raise VehicleAlreadyAssignedException}
+}
+
+class Vehicle {
+  +chassis_number: str {id}
+}
+
+Main ..> Entreprise
+Driver --|> Person
+Entreprise --> Driver : drivers
+Entreprise --> Vehicle : vehicles
+Driver -- Vehicle : affectation
+@enduml
