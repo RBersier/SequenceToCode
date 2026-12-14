@@ -1,4 +1,5 @@
 from Driver import Driver
+from Exception import DriverNotFoundException, VehicleNotFoundException
 from Vehicle import Vehicle
 
 
@@ -16,10 +17,10 @@ class Entreprise:
         for driver in self.drivers:
             if driver.email_address == driver_email_address:
                 return driver
-        raise LookupError(f"Aucun conducteur avec l'adresse {driver_email_address}.")
+        raise DriverNotFoundException(f"Aucun conducteur avec l'adresse {driver_email_address}.")
 
     def _get_vehicle_by_chassis_number(self, chassis_number: str) -> Vehicle:
         for vehicle in self.vehicles:
             if vehicle.chassis_number == chassis_number:
                 return vehicle
-        raise LookupError(f"Aucun véhicule avec le numéro de châssis {chassis_number}.")
+        raise VehicleNotFoundException(f"Aucun véhicule avec le numéro de châssis {chassis_number}.")

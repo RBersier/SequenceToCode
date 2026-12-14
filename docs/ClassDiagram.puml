@@ -1,9 +1,6 @@
 @startuml
 skinparam classAttributeIconSize 0
 
-class Main {
-}
-
 class Entreprise {
   +assign_vehicle_to_driver(self, chassis_number: str, driver_email_address: str) -> None
   -_get_driver_by_email_address(self, driver_email_address: str) -> Driver {raise DriverNotFoundException}
@@ -22,9 +19,28 @@ class Vehicle {
   +chassis_number: str {id}
 }
 
-Main ..> Entreprise
+exception Exception {
+}
+
+exception DriverNotFoundException {
+}
+
+exception VehicleNotFoundException {
+}
+
+exception VehicleAlreadyAssignedException {
+}
+
 Driver --|> Person
 Entreprise --> Driver : drivers
 Entreprise --> Vehicle : vehicles
 Driver -- Vehicle : affectation
+
+DriverNotFoundException --|> Exception
+VehicleNotFoundException --|> Exception
+VehicleAlreadyAssignedException --|> Exception
+
+Entreprise ..> DriverNotFoundException
+Entreprise ..> VehicleNotFoundException
+Driver ..> VehicleAlreadyAssignedException
 @enduml
